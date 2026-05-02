@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING Store — Álbuns, Figurinhas & Quadrinhos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #f5f2eb;
+  --bg2:    #ffffff;
+  --bg3:    #ece8de;
+  --bg4:    #e0dbd0;
+  --ink:    #18150d;
+  --ink2:   #3d3726;
+  --ink3:   #857d6a;
+  --red:    #d91b2c;
+  --red2:   #b51222;
+  --gold:   #f0aa00;
+  --gold2:  #c98e00;
+  --gold3:  #fff3cc;
+  --blue:   #1251a3;
+  --blue2:  #0d3d80;
+  --green:  #007d30;
+  --green2: #005f24;
+  --line:   rgba(24,21,13,.09);
+  --line2:  rgba(24,21,13,.16);
+  --r:      5px;
+  --r2:     10px;
+  --r3:     16px;
+  --sh:     3px 3px 0 var(--ink);
+  --sh-sm:  2px 2px 0 var(--ink);
+  --sh-gold:3px 3px 0 var(--gold2);
+  --display:'Bebas Neue', cursive;
+  --cond:   'Oswald', sans-serif;
+  --body:   'Figtree', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--body);background:var(--bg);color:var(--ink);
+  min-height:100vh;overflow-x:hidden;line-height:1.55;
+}
+
+/* Texture overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='none'/%3E%3Ccircle cx='1' cy='1' r='.5' fill='rgba(24,21,13,.035)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg3)}
+::-webkit-scrollbar-thumb{background:var(--ink);border-radius:0}
+
+/* ═══════════════ PROMO BAR ═══════════════ */
+.promo-bar{
+  background:var(--gold);color:var(--ink);
+  text-align:center;padding:8px 48px;
+  font-family:var(--cond);font-size:.78rem;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;position:relative;z-index:5;
+  border-bottom:2px solid var(--gold2);
+}
+.promo-bar strong{font-weight:700;background:var(--ink);color:var(--gold);padding:1px 7px;border-radius:3px;margin:0 3px}
+.promo-close{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;font-size:1.3rem;
+  color:var(--ink);opacity:.5;line-height:1;font-family:var(--body);
+  transition:opacity .18s;
+}
+.promo-close:hover{opacity:1}
+
+/* ═══════════════ HEADER ═══════════════ */
+.header{
+  position:sticky;top:0;z-index:120;
+  background:var(--ink);
+  border-bottom:3px solid var(--gold);
+}
+.header-inner{
+  max-width:1380px;margin:0 auto;
+  display:flex;align-items:center;height:64px;
+  padding:0 24px;gap:20px;
+}
+.logo{
+  font-family:var(--display);font-size:2.8rem;
+  letter-spacing:.08em;color:var(--gold);
+  text-decoration:none;flex-shrink:0;
+  display:flex;align-items:flex-end;gap:5px;
+  text-shadow:2px 2px 0 var(--red);line-height:1;
+}
+.logo-badge{
+  font-family:var(--cond);font-size:.5rem;font-weight:600;
+  letter-spacing:.15em;color:rgba(255,255,255,.45);
+  text-transform:uppercase;margin-bottom:8px;
+}
+.search-wrap{flex:1;max-width:420px;position:relative}
+.search-input{
+  width:100%;height:38px;
+  background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(240,170,0,.35);
+  border-radius:var(--r);padding:0 40px 0 14px;
+  font-family:var(--body);font-size:.85rem;font-weight:500;
+  color:#fff;outline:none;transition:border-color .2s,background .2s;
+}
+.search-input::placeholder{color:rgba(255,255,255,.3)}
+.search-input:focus{border-color:var(--gold);background:rgba(255,255,255,.11)}
+.search-ico{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  color:rgba(255,255,255,.35);pointer-events:none;
+}
+.search-ico svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2}
+.head-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{
+  position:relative;width:38px;height:38px;
+  background:rgba(255,255,255,.07);
+  border:1.5px solid rgba(240,170,0,.3);
+  border-radius:var(--r);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.65);transition:all .18s;
+}
+.icon-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.badge{
+  position:absolute;top:-7px;right:-7px;
+  min-width:18px;height:18px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  font-size:.58rem;font-weight:800;letter-spacing:0;
+  border:2px solid var(--ink);
+}
+.badge-wish{background:var(--red);color:#fff}
+.badge-cart{background:var(--gold);color:var(--ink)}
+
+/* ═══════════════ MARQUEE ═══════════════ */
+.marquee-wrap{
+  background:var(--red);
+  border-bottom:2px solid var(--red2);
+  overflow:hidden;padding:8px 0;position:relative;z-index:4;
+}
+.marquee-track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:var(--cond);font-size:.75rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.92);
+  padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:10px;
+}
+.marquee-dot{color:var(--gold);font-size:1rem}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero{
+  max-width:1380px;margin:0 auto;
+  padding:20px 24px 0;
+  display:grid;grid-template-columns:1fr 300px;
+  gap:12px;
+}
+.hero-main{
+  background:var(--ink);border:2px solid var(--ink);
+  border-radius:var(--r3);padding:40px 44px 0;
+  display:flex;flex-direction:column;min-height:260px;
+  overflow:hidden;position:relative;cursor:pointer;
+  transition:transform .18s,box-shadow .18s;
+  box-shadow:var(--sh);
+}
+.hero-main:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--gold)}
+.hero-eyebrow{
+  font-family:var(--cond);font-size:.65rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-eyebrow::before{content:'';width:22px;height:1.5px;background:var(--gold);display:block}
+.hero-title{
+  font-family:var(--display);font-size:5.4rem;
+  letter-spacing:.04em;line-height:.88;color:#fff;margin-bottom:12px;
+}
+.hero-title em{color:var(--gold);font-style:normal}
+.hero-sub{
+  font-size:.85rem;color:rgba(255,255,255,.5);
+  max-width:300px;margin-bottom:22px;line-height:1.55;
+}
+.hero-price-tag{
+  display:inline-flex;align-items:baseline;gap:3px;
+  background:var(--red);border-radius:var(--r);
+  padding:7px 18px;width:fit-content;margin-bottom:32px;
+  font-family:var(--display);font-size:2.2rem;color:#fff;
+  letter-spacing:.06em;box-shadow:2px 2px 0 var(--red2);
+}
+.hero-price-tag small{
+  font-family:var(--body);font-size:.65rem;font-weight:600;
+  color:rgba(255,255,255,.65);align-self:flex-end;margin-bottom:3px;
+}
+.hero-floater{
+  position:absolute;right:-18px;bottom:-6px;
+  width:260px;height:260px;opacity:.55;
+  filter:drop-shadow(0 0 30px rgba(240,170,0,.12));
+}
+.hero-right{display:flex;flex-direction:column;gap:12px}
+.mini-card{
+  flex:1;border:2px solid var(--ink);border-radius:var(--r2);
+  padding:18px 16px;display:flex;flex-direction:column;
+  justify-content:space-between;cursor:pointer;position:relative;
+  overflow:hidden;transition:transform .18s,box-shadow .18s;
+  box-shadow:var(--sh);
+}
+.mini-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.mini-card-a{background:var(--blue)}
+.mini-card-b{background:var(--green)}
+.mini-label{
+  font-family:var(--cond);font-size:.58rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin-bottom:4px;
+}
+.mini-title{
+  font-family:var(--display);font-size:1.65rem;
+  letter-spacing:.04em;line-height:1;color:#fff;
+}
+.mini-price{
+  font-family:var(--cond);font-size:1.2rem;font-weight:600;
+  color:var(--gold);margin-top:5px;
+}
+.mini-icon{
+  position:absolute;right:10px;bottom:8px;
+  font-size:2.6rem;opacity:.2;line-height:1;
+}
+
+/* ═══════════════ CATEGORIES ═══════════════ */
+.cat-wrap{
+  max-width:1380px;margin:0 auto;
+  padding:14px 24px 0;
+  display:flex;gap:5px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);
+}
+.cat-btn{
+  padding:7px 18px;
+  border:1.5px solid transparent;background:transparent;
+  font-family:var(--cond);font-size:.82rem;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink2);border-radius:var(--r);cursor:pointer;
+  transition:all .15s;white-space:nowrap;
+}
+.cat-btn:hover{background:var(--bg3);border-color:var(--line2);color:var(--ink)}
+.cat-btn.active{
+  background:var(--ink);color:var(--gold);
+  border-color:var(--ink);
+  box-shadow:var(--sh-sm);
+}
+
+/* ═══════════════ TOOLBAR ═══════════════ */
+.toolbar{
+  max-width:1380px;margin:0 auto;
+  padding:12px 24px;
+  display:flex;align-items:center;gap:12px;
+  flex-wrap:wrap;justify-content:space-between;
+}
+.toolbar-left{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.filter-label{
+  font-family:var(--cond);font-size:.65rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);
+}
+.filter-select{
+  background:var(--bg2);border:1.5px solid var(--line2);
+  border-radius:var(--r);padding:5px 11px;
+  font-family:var(--body);font-size:.78rem;font-weight:600;
+  color:var(--ink);outline:none;cursor:pointer;
+  transition:border-color .18s;
+}
+.filter-select:focus{border-color:var(--ink)}
+.pill-group{display:flex;gap:4px}
+.pill{
+  padding:4px 12px;border:1.5px solid var(--line2);
+  border-radius:var(--r);font-family:var(--cond);
+  font-size:.72rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:.04em;background:transparent;cursor:pointer;
+  color:var(--ink2);transition:all .15s;
+}
+.pill:hover,.pill.active{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.result-count{
+  font-family:var(--cond);font-size:.75rem;font-weight:500;
+  color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;
+}
+.view-toggle{display:flex;gap:3px}
+.view-btn{
+  width:28px;height:28px;border-radius:var(--r);
+  border:1.5px solid var(--line2);background:transparent;
+  cursor:pointer;color:var(--ink2);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.view-btn.active,.view-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--gold)}
+.view-btn svg{width:12px;height:12px;fill:currentColor}
+
+/* ═══════════════ SECTION HEAD ═══════════════ */
+.section-head{
+  max-width:1380px;margin:0 auto;
+  padding:18px 24px 0;
+  display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:1.5px solid var(--line2);
+}
+.section-title{
+  font-family:var(--display);font-size:1.9rem;
+  letter-spacing:.07em;color:var(--ink);
+}
+.section-sub{
+  font-family:var(--cond);font-size:.68rem;font-weight:500;
+  color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* ═══════════════ GRID ═══════════════ */
+.main{max-width:1380px;margin:0 auto;padding:16px 24px 80px}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:14px;
+}
+.products-grid.list-view{grid-template-columns:1fr;gap:8px}
+
+/* ═══════════════ PRODUCT CARD ═══════════════ */
+.product-card{
+  background:var(--bg2);
+  border:1.5px solid var(--ink);
+  border-radius:var(--r2);padding:12px;
+  display:flex;flex-direction:column;gap:9px;
+  cursor:pointer;position:relative;
+  transition:transform .16s,box-shadow .16s;
+  box-shadow:var(--sh);
+}
+.product-card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+
+/* list-view overrides */
+.products-grid.list-view .product-card{
+  flex-direction:row;align-items:center;
+  gap:14px;padding:10px 14px;
+}
+.products-grid.list-view .product-card:hover{
+  transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);
+}
+.products-grid.list-view .product-image{width:68px;height:68px;flex-shrink:0}
+.products-grid.list-view .card-body{flex:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.products-grid.list-view .product-name{flex:1;min-width:130px}
+.products-grid.list-view .product-meta{min-width:100px}
+.products-grid.list-view .product-price{margin-left:auto;text-align:right}
+.products-grid.list-view .add-btn{margin:0;min-width:100px;width:auto}
+.products-grid.list-view .stock-bar{display:none}
+
+/* ── Product image ── */
+.product-image{
+  aspect-ratio:3/4;background:var(--bg3);
+  border:1.5px solid var(--line);border-radius:var(--r);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.product-image .prod-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;padding:6px;
+  transition:transform .3s;
+}
+.product-card:hover .product-image .prod-img{transform:scale(1.05)}
+.product-image svg{width:55%;height:55%;transition:transform .3s}
+.product-card:hover .product-image svg{transform:scale(1.07) rotate(-2deg)}
+
+.p-tag{
+  position:absolute;top:7px;left:7px;z-index:2;
+  font-family:var(--cond);font-size:.56rem;font-weight:600;
+  padding:2px 7px;border-radius:3px;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.t-new{background:var(--blue);color:#fff}
+.t-hot{background:var(--red);color:#fff}
+.t-gold{background:var(--gold);color:var(--ink)}
+.t-ltd{background:var(--ink);color:var(--gold);border:1px solid var(--gold)}
+
+.wish-btn{
+  position:absolute;top:6px;right:6px;width:26px;height:26px;
+  border-radius:50%;background:rgba(245,242,235,.88);
+  border:1.5px solid var(--line2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink3);transition:all .18s;z-index:2;
+}
+.wish-btn:hover,.wish-btn.active{color:var(--red);border-color:var(--red);background:#fff}
+.wish-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5;transition:fill .18s}
+.wish-btn.active svg{fill:var(--red)}
+
+.stock-bar{height:2.5px;background:var(--bg3);border-radius:0 0 3px 3px;margin-top:-5px}
+.stock-fill{height:100%;border-radius:2px;transition:width .4s}
+
+.product-name{
+  font-family:var(--cond);font-weight:600;font-size:.9rem;
+  letter-spacing:.01em;color:var(--ink);
+  text-transform:uppercase;line-height:1.2;
+}
+.product-meta{font-size:.68rem;color:var(--ink3);font-weight:500;margin-top:-3px}
+.product-price{
+  font-family:var(--display);font-size:1.55rem;
+  letter-spacing:.04em;color:var(--ink);line-height:1;
+}
+.product-price small{
+  font-family:var(--body);font-size:.62rem;
+  font-weight:600;color:var(--ink3);
+}
+.add-btn{
+  width:100%;padding:9px;
+  background:var(--ink);border:1.5px solid var(--ink);
+  border-radius:var(--r);
+  font-family:var(--cond);font-weight:600;font-size:.76rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;color:var(--gold);
+  transition:all .18s;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.add-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5}
+.add-btn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+.no-results{
+  grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--ink3);
+}
+.no-results h3{
+  font-family:var(--display);font-size:3rem;
+  margin-bottom:8px;color:var(--bg4);
+}
+
+/* ═══════════════ MODAL ═══════════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(8,6,2,.78);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg2);border:2px solid var(--ink);
+  border-radius:var(--r3);max-width:560px;width:100%;
+  max-height:88vh;overflow-y:auto;position:relative;
+  box-shadow:8px 8px 0 var(--ink);
+  transform:scale(.94) translateY(12px);transition:transform .22s;
+}
+.modal-overlay.active .modal{transform:scale(1) translateY(0)}
+
+.modal-hero{
+  width:100%;aspect-ratio:16/9;
+  background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.modal-hero .modal-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;padding:16px;
+}
+.modal-hero svg{width:26%;height:26%;position:relative;z-index:1}
+.modal-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 55%,var(--bg2));
+  pointer-events:none;z-index:2;
+}
+.modal-close{
+  position:absolute;top:10px;right:10px;
+  background:var(--bg);border:1.5px solid var(--ink);
+  border-radius:var(--r);width:30px;height:30px;
+  cursor:pointer;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  z-index:5;transition:all .18s;box-shadow:var(--sh-sm);
+}
+.modal-close:hover{background:var(--ink);color:var(--gold)}
+.modal-close svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5}
+.modal-body{padding:18px 22px 24px}
+.modal-tag-row{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.modal-badge{
+  font-family:var(--cond);font-size:.58rem;font-weight:600;
+  padding:2px 8px;border-radius:3px;
+  text-transform:uppercase;letter-spacing:.1em;
+}
+.modal-cat{
+  font-family:var(--cond);font-size:.68rem;font-weight:500;
+  color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;
+}
+.modal-title{
+  font-family:var(--display);font-size:2.3rem;
+  letter-spacing:.04em;line-height:.95;color:var(--ink);margin-bottom:10px;
+}
+.modal-specs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.modal-spec{
+  background:var(--bg3);border:1.5px solid var(--line2);
+  padding:3px 10px;border-radius:var(--r);
+  font-family:var(--cond);font-size:.67rem;font-weight:500;
+  color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;
+}
+.modal-desc{
+  font-size:.86rem;color:var(--ink2);
+  line-height:1.65;margin-bottom:18px;
+}
+.modal-price-row{
+  display:flex;align-items:flex-end;
+  justify-content:space-between;flex-wrap:wrap;
+  gap:12px;padding-top:14px;border-top:1.5px solid var(--line2);
+}
+.modal-price{
+  font-family:var(--display);font-size:2.9rem;
+  letter-spacing:.04em;line-height:1;color:var(--red);
+}
+.modal-price span{
+  font-family:var(--body);font-size:.72rem;font-weight:500;
+  color:var(--ink3);display:block;margin-bottom:4px;
+}
+.qty-group{display:flex;align-items:center;gap:7px}
+.qty-btn{
+  width:30px;height:30px;border:1.5px solid var(--ink);
+  background:var(--bg3);border-radius:var(--r);
+  font-size:1.1rem;cursor:pointer;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;transition:all .16s;
+}
+.qty-btn:hover{background:var(--ink);color:var(--gold)}
+.qty-input{
+  width:40px;text-align:center;background:var(--bg3);
+  border:1.5px solid var(--ink);border-radius:var(--r);
+  padding:4px;font-weight:700;color:var(--ink);
+  font-family:var(--cond);font-size:.9rem;outline:none;
+}
+.modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-primary{
+  flex:1;padding:12px 16px;min-width:130px;
+  background:var(--ink);color:var(--gold);
+  border:1.5px solid var(--ink);border-radius:var(--r);
+  cursor:pointer;font-family:var(--cond);font-weight:600;
+  font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .18s;display:flex;align-items:center;
+  justify-content:center;gap:6px;
+  box-shadow:3px 3px 0 var(--ink2);
+}
+.btn-primary svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+.btn-primary:hover{background:var(--gold);color:var(--ink);box-shadow:none;transform:translate(2px,2px)}
+.btn-wpp{
+  flex:1;padding:12px 16px;min-width:130px;
+  background:#25D366;color:#fff;
+  border:1.5px solid #1da856;border-radius:var(--r);
+  cursor:pointer;font-family:var(--cond);font-weight:600;
+  font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;
+  transition:all .18s;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;text-decoration:none;
+  box-shadow:3px 3px 0 #1da856;
+}
+.btn-wpp svg{width:14px;height:14px;fill:currentColor}
+.btn-wpp:hover{background:#1da856;box-shadow:none;transform:translate(2px,2px)}
+
+/* ═══════════════ CART SIDEBAR ═══════════════ */
+.cart-back{
+  position:fixed;inset:0;background:rgba(0,0,0,.52);
+  z-index:240;opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.cart-back.active{opacity:1;pointer-events:all}
+.cart-side{
+  position:fixed;top:0;right:-440px;width:100%;max-width:420px;
+  height:100vh;background:var(--bg);
+  border-left:2px solid var(--ink);z-index:250;
+  transition:right .28s ease;display:flex;flex-direction:column;
+}
+.cart-side.open{right:0}
+.cart-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px;background:var(--ink);border-bottom:2px solid var(--gold);
+}
+.cart-head h3{
+  font-family:var(--display);font-size:1.8rem;
+  letter-spacing:.07em;color:var(--gold);
+}
+.cart-list{
+  flex:1;overflow-y:auto;padding:14px 18px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.cart-empty{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;height:100%;color:var(--ink3);gap:10px;
+}
+.cart-empty svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1;opacity:.3}
+.cart-empty p{
+  font-family:var(--cond);font-size:.85rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.06em;
+}
+.cart-item-row{
+  display:flex;align-items:center;gap:10px;
+  padding-bottom:10px;border-bottom:1px solid var(--line2);
+}
+.cart-item-img{
+  width:52px;height:52px;background:var(--bg3);
+  border:1.5px solid var(--ink);border-radius:var(--r);
+  flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;
+}
+.cart-item-img svg{width:65%;height:65%}
+.cart-item-img img{width:100%;height:100%;object-fit:contain;padding:3px}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{
+  font-family:var(--cond);font-size:.82rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cart-item-info p{font-size:.67rem;color:var(--ink3);font-weight:500;margin-top:2px}
+.cart-item-qty{display:flex;align-items:center;gap:4px}
+.cqty-btn{
+  width:20px;height:20px;border:1.5px solid var(--ink);
+  background:var(--bg3);border-radius:var(--r);
+  cursor:pointer;color:var(--ink);font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;transition:all .15s;
+}
+.cqty-btn:hover{background:var(--ink);color:var(--gold)}
+.cqty-num{
+  font-family:var(--cond);font-size:.82rem;
+  font-weight:600;min-width:16px;text-align:center;
+}
+.cart-item-del{
+  background:none;border:none;cursor:pointer;
+  color:var(--ink3);padding:4px;border-radius:var(--r);
+  transition:color .18s;flex-shrink:0;
+}
+.cart-item-del:hover{color:var(--red)}
+.cart-item-del svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.cart-foot{
+  padding:14px 18px;background:var(--ink);
+  border-top:2px solid var(--gold);
+  display:flex;flex-direction:column;gap:10px;
+}
+.cart-total-row{display:flex;justify-content:space-between;align-items:baseline}
+.cart-total-label{
+  font-family:var(--cond);font-size:.65rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.45);
+}
+.cart-total-val{
+  font-family:var(--display);font-size:2rem;
+  color:var(--gold);letter-spacing:.04em;
+}
+.cart-btns{display:flex;gap:8px}
+.btn-ghost{
+  padding:10px 12px;background:transparent;
+  border:1.5px solid rgba(255,255,255,.2);border-radius:var(--r);
+  cursor:pointer;font-family:var(--cond);font-weight:600;
+  font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);transition:all .18s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-cart-wpp{
+  flex:1;padding:10px 14px;background:#25D366;color:#fff;
+  border:1.5px solid #1da856;border-radius:var(--r);
+  cursor:pointer;font-family:var(--cond);font-weight:600;
+  font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  transition:all .18s;display:inline-flex;align-items:center;
+  justify-content:center;gap:5px;text-decoration:none;
+}
+.btn-cart-wpp:hover{background:#1da856}
+
+/* ═══════════════ TOAST ═══════════════ */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--ink);border:1.5px solid var(--gold);
+  color:var(--gold);padding:9px 20px;border-radius:var(--r);
+  font-family:var(--cond);font-size:.82rem;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;
+  z-index:400;transition:transform .3s cubic-bezier(.34,1.4,.64,1);
+  box-shadow:3px 3px 0 var(--gold2);white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:940px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{flex-direction:row}
+  .hero-main{min-height:200px;padding:28px 28px 0}
+  .hero-title{font-size:3.6rem}
+}
+@media(max-width:640px){
+  .header-inner{padding:0 14px;gap:10px}
+  .search-wrap{max-width:150px}
+  .cat-wrap,.toolbar,.main,.hero,.section-head{padding-left:14px;padding-right:14px}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .hero-title{font-size:2.8rem}
+  .hero-right{flex-direction:column}
+  .hero-main{padding:22px 20px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo-bar" id="promoBar">
+  COPA 2026 — Envelopes com 7 cromos · Frete grátis acima de R$150 · Use o código
+  <strong>KING10</strong> e ganhe 10% OFF
+  <button class="promo-close" onclick="document.getElementById('promoBar').style.display='none'">×</button>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">KING<span class="logo-badge">store</span></a>
+    <div class="search-wrap">
+      <input class="search-input" id="searchInput" type="text" placeholder="buscar álbum, figurinha, HQ, mangá…" autocomplete="off">
+      <span class="search-ico">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+    </div>
+    <div class="head-right">
+      <button class="icon-btn" id="wishToggle" title="Favoritos">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge badge-wish" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartToggle" title="Carrinho">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="badge badge-cart" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="heroSection"></div>
+
+<!-- CATEGORIES -->
+<div class="cat-wrap" id="catWrap"></div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span class="filter-label">Ordenar</span>
+    <select class="filter-select" id="sortSelect">
+      <option value="default">Padrão</option>
+      <option value="price-asc">Menor preço</option>
+      <option value="price-desc">Maior preço</option>
+      <option value="name-asc">A → Z</option>
+      <option value="name-desc">Z → A</option>
+    </select>
+    <span class="filter-label">Preço</span>
+    <div class="pill-group" id="pricePills"></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="result-count" id="resultCount"></span>
+    <div class="view-toggle">
+      <button class="view-btn active" id="gridViewBtn" title="Grade">
+        <svg viewBox="0 0 13 13"><rect x="0" y="0" width="5.5" height="5.5"/><rect x="7.5" y="0" width="5.5" height="5.5"/><rect x="0" y="7.5" width="5.5" height="5.5"/><rect x="7.5" y="7.5" width="5.5" height="5.5"/></svg>
+      </button>
+      <button class="view-btn" id="listViewBtn" title="Lista">
+        <svg viewBox="0 0 13 13"><rect x="0" y="0" width="13" height="3"/><rect x="0" y="5" width="13" height="3"/><rect x="0" y="10" width="13" height="3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION HEAD -->
+<div class="section-head">
+  <h2 class="section-title">CATÁLOGO</h2>
+  <span class="section-sub" id="sectionSub">TODOS OS PRODUTOS</span>
+</div>
+
+<!-- MAIN GRID -->
+<main class="main">
+  <div class="products-grid" id="productsGrid"></div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- CART -->
+<div class="cart-back" id="cartBack"></div>
+<div class="cart-side" id="cartSide">
+  <div class="cart-head">
+    <h3>CARRINHO</h3>
+    <button class="icon-btn" id="closeCart" style="width:30px;height:30px;border:1.5px solid rgba(240,170,0,.4)">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotalVal">R$ 0,00</span>
+    </div>
+    <div class="cart-btns">
+      <button class="btn-ghost" id="clearCartBtn">Limpar</button>
+      <a class="btn-cart-wpp" id="cartWpp" href="#" target="_blank">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Enviar pedido
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+
+const WPP = '5517936212238';
+
+/* ════════════════════════════════
+   DADOS DOS PRODUTOS — Copa 2026 + HQ/Mangá
+   ════════════════════════════════ */
+const products = [
+
+  /* ── ÁLBUNS ── */
+  {
+    id:1, name:'Álbum Copa 2026 — Capa Cartão', category:'album',
+    tag:'Oficial', tagClass:'t-new',
+    meta:'FIFA World Cup 2026™ · Capa Cartão',
+    price:29.90, stock:30, maxStock:50,
+    image:'https://panini.com.br/media/catalog/product/b/r/brochura_-_de_p_.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=300&width=240&canvas=240:300&dpr=1',
+    desc:'Álbum oficial da Copa do Mundo FIFA 2026™. Porta de entrada clássica para sua coleção com 980 espaços para cromos — sendo 68 especiais em papel metalizado. Contempla as 48 seleções participantes.',
+    specs:['FIFA Oficial','980 cromos','68 especiais','Formato 232×270mm']
+  },
+  {
+    id:2, name:'Álbum Copa 2026 — Capa Dura', category:'album',
+    tag:'', tagClass:'',
+    meta:'FIFA World Cup 2026™ · Capa Dura',
+    price:49.90, stock:10, maxStock:15,
+    image:'https://panini.com.br/media/catalog/product/c/a/capa_dura_-_de_p_.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=300&width=240&canvas=240:300&dpr=1',
+    desc:'Álbum oficial da Copa do Mundo FIFA 2026™ com acabamento em capa dura. Maior resistência e durabilidade para a coleção do maior torneio do mundo. 980 cromos + 68 especiais metalizados.',
+    specs:['FIFA Oficial','980 cromos','68 especiais','Capa Dura resistente']
+  },
+  {
+    id:3, name:'Álbum Copa 2026 — Capa Dura Ouro', category:'album',
+    tag:'Especial', tagClass:'t-gold',
+    meta:'FIFA World Cup 2026™ · Edição Ouro',
+    price:49.90, stock:3, maxStock:5,
+    image:'https://panini.com.br/media/catalog/product/c/a/capa_dura_ouro_-_de_p_.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=300&width=240&canvas=240:300&dpr=1',
+    desc:'Versão premium com acabamento metalizado dourado. A edição mais especial para colecionadores da Copa do Mundo FIFA 2026™. Estoque limitado — não perca!',
+    specs:['Edição Ouro','Acabamento metalizado','Estoque limitado','Colecionador']
+  },
+  {
+    id:4, name:'Álbum Copa 2026 — Capa Dura Prata', category:'album',
+    tag:'', tagClass:'',
+    meta:'FIFA World Cup 2026™ · Edição Prata',
+    price:49.90, stock:8, maxStock:20,
+    image:'https://panini.com.br/media/catalog/product/c/a/capa_dura_prata-_de_p_.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=300&width=240&canvas=240:300&dpr=1',
+    desc:'Edição Prata da Copa do Mundo FIFA 2026™ com acabamento metalizado prateado. Uma versão diferenciada e elegante para sua coleção oficial.',
+    specs:['Edição Prata','Acabamento metalizado','FIFA Oficial','Colecionador']
+  },
+
+  /* ── FIGURINHAS / ENVELOPES ── */
+  {
+    id:5, name:'Kit 12 Envelopes de Cromos', category:'figurinha',
+    tag:'', tagClass:'',
+    meta:'7 cromos por envelope · Copa 2026',
+    price:19.90, stock:200, maxStock:500,
+    image:'https://panini.com.br/media/catalog/product/1/2/12_evelopes.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=300&width=240&canvas=240:300',
+    desc:'Kit com 12 envelopes oficiais da Copa do Mundo FIFA 2026™. Cada envelope contém 7 cromos aleatórios — incluindo a chance de cromos especiais metalizados.',
+    specs:['12 envelopes','7 cromos cada','Cromos especiais possíveis','Copa 2026 Oficial']
+  },
+
+  /* ── KITS / BOX ── */
+  {
+    id:6, name:'Kit Álbum Capa Cartão + 12 Envelopes', category:'kit',
+    tag:'Kit Início', tagClass:'t-new',
+    meta:'Álbum + 12 Envelopes · Copa 2026',
+    price:59.90, stock:22, maxStock:40,
+    image:'https://panini.com.br/media/catalog/product/c/o/copa24.png?optimize=medium&bg-color=255,255,255&fit=bounds&height=897&width=960&canvas=960:897&format=jpeg',
+    desc:'Combo ideal para começar sua coleção da Copa do Mundo 2026: 1 Álbum Capa Cartão oficial + 12 envelopes com 7 cromos cada. Já dá um bom começo na coleção!',
+    specs:['1 Álbum Capa Cartão','12 envelopes','7 cromos/envelope','Copa 2026 Oficial']
+  },
+  {
+    id:7, name:'Kit Álbum Capa Cartão + 24 Envelopes', category:'kit',
+    tag:'Mais vendido', tagClass:'t-gold',
+    meta:'Álbum + 24 Envelopes · Copa 2026',
+    price:99.90, stock:12, maxStock:20,
+    image:'https://panini.com.br/media/catalog/product/c/o/copa24.png?optimize=medium&bg-color=255,255,255&fit=bounds&height=897&width=960&canvas=960:897&format=jpeg',
+    desc:'O combo mais popular da Copa 2026: 1 Álbum Capa Cartão oficial + 24 envelopes com 7 cromos cada. A melhor custo-benefício para avançar rápido na coleção.',
+    specs:['1 Álbum Capa Cartão','24 envelopes','7 cromos/envelope','Melhor custo-benefício']
+  },
+  {
+    id:8, name:'Box Sacola — Álbum + 30 Envelopes', category:'kit',
+    tag:'', tagClass:'',
+    meta:'Álbum Capa Cartão + 30 Envelopes',
+    price:119.90, stock:22, maxStock:30,
+    image:'https://panini.com.br/media/catalog/product/0/3/03_fwc26_-_box_envelope_bancas.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=897&width=960&canvas=960:897',
+    desc:'Box Sacola oficial com 1 Álbum Capa Cartão + 30 Envelopes da Copa do Mundo FIFA 2026™. Embalagem especial, perfeita para presentear ou incrementar sua coleção.',
+    specs:['1 Álbum Capa Cartão','30 envelopes','7 cromos/envelope','Embalagem sacola']
+  },
+  {
+    id:9, name:'BOX Luva Premium Torcida', category:'kit',
+    tag:'Premium', tagClass:'t-ltd',
+    meta:'1 Álbum Capa Dura Ouro + 40 Envelopes',
+    price:199.90, stock:7, maxStock:10,
+    image:'https://panini.com.br/media/catalog/product/3/2/32_fwc26_-_box_luva_premium_ta_a_ecommercepanini.jpg?optimize=medium&bg-color=255,255,255&fit=bounds&height=897&width=960&canvas=960:897',
+    desc:'O kit mais completo da Copa 2026: 1 Álbum Capa Dura Ouro (edição especial) + 40 Envelopes com 7 cromos cada. Embalagem luva premium, ideal para presentear.',
+    specs:['1 Álbum Capa Dura Ouro','40 envelopes','7 cromos/envelope','Embalagem luva premium']
+  },
+
+  /* ── HQs ── */
+  {
+    id:10, name:'Batman: Ano Um', category:'hq',
+    tag:'Clássico', tagClass:'t-ltd',
+    meta:'Frank Miller · DC Comics · Panini',
+    price:59.90, stock:6, maxStock:15,
+    image:'https://ts1.mm.bing.net/th?id=OIP.FO37Fuj2abCsHxipyuAQhwHaHH&pid=15.1&o=7&rm=3',
+    desc:'A obra definitiva de Frank Miller que redefiniu o Homem Morcego. Edição nacional capa dura com introdução exclusiva. A origem sombria e realista de Batman — leitura obrigatória para qualquer fã.',
+    specs:['Frank Miller','DC Comics','Capa dura','Panini Brasil']
+  },
+  {
+    id:11, name:'Watchmen — Edição Absoluta', category:'hq',
+    tag:'Especial', tagClass:'t-gold',
+    meta:'Alan Moore · DC Comics · Ed. Colecionador',
+    price:249.90, stock:2, maxStock:5,
+    image:'https://ts2.mm.bing.net/th?id=OIP.zJLbGhssvOvaIUjnUAYGrAAAAA&pid=15.1&o=7&rm=3',
+    desc:'A edição Absolute de Watchmen com arte restaurada digitalmente e tamanho ampliado. Inclui esboços originais de Dave Gibbons e material extra exclusivo. A graphic novel mais aclamada de todos os tempos.',
+    specs:['Alan Moore','Arte restaurada','Tamanho ampliado','Extras exclusivos']
+  },
+  {
+    id:12, name:'Spider-Man: Azul', category:'hq',
+    tag:'', tagClass:'',
+    meta:'Jeph Loeb · Marvel Comics · Panini',
+    price:64.90, stock:8, maxStock:12,
+    image:'https://ts2.mm.bing.net/th?id=OIP.1bbgHRrdcKCNt6qupHTx7wAAAA&pid=15.1&o=7&rm=3',
+    desc:'Uma das histórias de amor mais tocantes do universo Marvel. Jeph Loeb e Tim Sale recontam o início do romance entre Peter Parker e Gwen Stacy. Emocionante e visual deslumbrante.',
+    specs:['Jeph Loeb','Tim Sale','Marvel Comics','Capa dura']
+  },
+  {
+    id:13, name:'Saga — Vol. 1', category:'hq',
+    tag:'Novo', tagClass:'t-new',
+    meta:'Brian K. Vaughan · Image Comics',
+    price:54.90, stock:9, maxStock:15,
+    image:'https://ts2.mm.bing.net/th?id=OIP.PkVKAfHvZqmgbQkpKfZSSwHaHa&pid=15.1&o=7&rm=3',
+    desc:'A épica ficção científica que conquistou o Eisner Award. Vol. 1 reunindo os primeiros arcos. Um dos quadrinhos mais aclamados da última década — impossível largar.',
+    specs:['Eisner Award','Brian K. Vaughan','Image Comics','Ficção científica']
+  },
+
+  /* ── MANGÁS ── */
+  {
+    id:14, name:'Naruto — Box Vol. 1 a 5', category:'manga',
+    tag:'Hot', tagClass:'t-hot',
+    meta:'Masashi Kishimoto · 5 volumes · Panini',
+    price:129.90, stock:7, maxStock:10,
+    image:'https://ts3.mm.bing.net/th?id=OIP.2f9UjVkz4F6qM7Dcf5RquwHaH3&pid=15.1&o=7&rm=3',
+    desc:'Box com os 5 primeiros volumes da saga ninja mais famosa do mundo. Papel mata-borrão premium, capa resistente. O ponto de partida ideal para a coleção completa de Naruto.',
+    specs:['5 volumes','Masashi Kishimoto','Mata-borrão','Box lacrado']
+  },
+  {
+    id:15, name:'Dragon Ball Super — Vol. 20', category:'manga',
+    tag:'', tagClass:'',
+    meta:'Toyotarou · Panini Brasil · 208 págs',
+    price:34.90, stock:18, maxStock:30,
+    image:'https://ts1.mm.bing.net/th?id=OIP.KbBd4GDBAMQsTmH4tV30uwAAAA&pid=15.1&o=7&rm=3',
+    desc:'O volume mais recente de Dragon Ball Super traz a continuação intensa com reviravoltas e batalhas épicas. Para os fãs que acompanham a saga desde o início — não há como perder.',
+    specs:['208 págs','Toyotarou','Vol. 20','Panini Brasil']
+  },
+  {
+    id:16, name:'One Piece — Box East Blue', category:'manga',
+    tag:'', tagClass:'',
+    meta:'Eiichiro Oda · 12 volumes · Panini',
+    price:199.90, stock:5, maxStock:8,
+    image:'https://ts2.mm.bing.net/th?id=OIP.SY4wp3dsDrEuAK-RIYhWIQHaHa&pid=15.1&o=7&rm=3',
+    desc:'Box East Blue com os 12 primeiros volumes da maior aventura pirata dos mangás. O começo da jornada de Monkey D. Luffy e os Piratas do Chapéu de Palha. Essencial para colecionadores.',
+    specs:['12 volumes','Eiichiro Oda','East Blue Saga','Box lacrado']
+  },
+];
+
+const categories = [
+  {key:'all',       label:'Todos'},
+  {key:'album',     label:'Álbuns'},
+  {key:'figurinha', label:'Figurinhas'},
+  {key:'kit',       label:'Kits & Box'},
+  {key:'hq',        label:'HQs'},
+  {key:'manga',     label:'Mangás'},
+  {key:'favorites', label:'♥ Favoritos'},
+];
+
+const priceRanges = [
+  {label:'Todos',      min:0,   max:9999},
+  {label:'Até R$50',   min:0,   max:50},
+  {label:'R$50–150',   min:50,  max:150},
+  {label:'Acima R$150',min:150, max:9999},
+];
+
+const marqueeItems = [
+  'Copa FIFA 2026™ · Álbuns Oficiais',
+  '980 cromos · 68 especiais',
+  'Envelopes com 7 cromos',
+  'Batman Ano Um · DC Comics',
+  'Naruto Box Set · 5 Volumes',
+  'Frete grátis acima de R$150',
+  'Watchmen Absolute · Alan Moore',
+  'Dragon Ball Super · Vol. 20',
+  'One Piece East Blue · Box',
+  'Código KING10 = 10% OFF',
+  'Spider-Man Azul · Marvel',
+  'BOX Luva Premium Copa 2026',
+];
+
+let state = {
+  category:'all', sort:'default',
+  priceRange:priceRanges[0], search:'',
+  favorites:JSON.parse(localStorage.getItem('king_favs') || '[]'),
+  cart:JSON.parse(localStorage.getItem('king_cart') || '[]'),
+  isListView:false,
+};
+
+const $ = id => document.getElementById(id);
+const els = {
+  search:$('searchInput'), catWrap:$('catWrap'),
+  sortSelect:$('sortSelect'), pricePills:$('pricePills'),
+  grid:$('productsGrid'), resultCount:$('resultCount'),
+  modalOverlay:$('modalOverlay'), modal:$('modal'),
+  cartSide:$('cartSide'), cartBack:$('cartBack'),
+  cartList:$('cartList'), cartTotalVal:$('cartTotalVal'),
+  cartWpp:$('cartWpp'), clearCartBtn:$('clearCartBtn'),
+  closeCart:$('closeCart'), cartToggle:$('cartToggle'),
+  wishToggle:$('wishToggle'), wishCount:$('wishCount'),
+  cartCount:$('cartCount'), toast:$('toast'),
+  gridViewBtn:$('gridViewBtn'), listViewBtn:$('listViewBtn'),
+  sectionSub:$('sectionSub'), heroSection:$('heroSection'),
+  marqueeTrack:$('marqueeTrack'),
+};
+
+/* ── TOAST ── */
+let toastTimer;
+function toast(msg) {
+  els.toast.textContent = msg;
+  els.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2400);
+}
+
+function save() {
+  localStorage.setItem('king_favs', JSON.stringify(state.favorites));
+  localStorage.setItem('king_cart', JSON.stringify(state.cart));
+}
+
+/* ── SVG fallbacks ── */
+const svgs = {
+  album:`<svg viewBox="0 0 100 100" fill="none"><rect x="25" y="15" width="50" height="68" rx="3" stroke="#1251a3" stroke-width="4"/><rect x="31" y="22" width="38" height="26" rx="2" fill="#1251a3" opacity=".12"/><line x1="31" y1="58" x2="69" y2="58" stroke="#1251a3" stroke-width="3" opacity=".4"/><line x1="31" y1="65" x2="60" y2="65" stroke="#1251a3" stroke-width="3" opacity=".3"/><rect x="20" y="15" width="6" height="68" rx="3" fill="#1251a3" opacity=".2"/></svg>`,
+  figurinha:`<svg viewBox="0 0 100 100" fill="none"><rect x="22" y="18" width="56" height="64" rx="4" stroke="#d91b2c" stroke-width="4"/><circle cx="50" cy="44" r="14" stroke="#d91b2c" stroke-width="3" opacity=".5"/><circle cx="50" cy="44" r="6" fill="#d91b2c" opacity=".3"/><line x1="32" y1="70" x2="68" y2="70" stroke="#d91b2c" stroke-width="3" opacity=".4"/></svg>`,
+  hq:`<svg viewBox="0 0 100 100" fill="none"><rect x="18" y="15" width="64" height="70" rx="3" stroke="#18150d" stroke-width="4"/><rect x="24" y="21" width="52" height="32" rx="2" fill="#18150d" opacity=".12"/><path d="M24 60 L44 60 L48 56 L52 60 L76 60" stroke="#18150d" stroke-width="2.5" opacity=".4"/><rect x="24" y="65" width="38" height="4" rx="2" fill="#18150d" opacity=".25"/></svg>`,
+  manga:`<svg viewBox="0 0 100 100" fill="none"><rect x="30" y="12" width="40" height="76" rx="3" stroke="#007d30" stroke-width="4"/><rect x="30" y="12" width="10" height="76" rx="2" fill="#007d30" opacity=".15"/><line x1="40" y1="28" x2="66" y2="28" stroke="#007d30" stroke-width="2.5" opacity=".35"/><circle cx="53" cy="52" r="12" stroke="#007d30" stroke-width="2.5" opacity=".4"/></svg>`,
+  kit:`<svg viewBox="0 0 100 100" fill="none"><rect x="20" y="38" width="60" height="44" rx="4" stroke="#d91b2c" stroke-width="4"/><path d="M34 38 L34 28 Q34 18 50 18 Q66 18 66 28 L66 38" stroke="#d91b2c" stroke-width="4" fill="none"/><line x1="20" y1="55" x2="80" y2="55" stroke="#d91b2c" stroke-width="2.5" opacity=".3"/><rect x="42" y="46" width="16" height="10" rx="5" stroke="#d91b2c" stroke-width="2.5" fill="#d91b2c" opacity=".1"/></svg>`,
+};
+function getSVG(cat){ return svgs[cat] || svgs.kit; }
+function imgHTML(p, cls='prod-img') {
+  if (p.image && p.image.trim()) {
+    return `<img class="${cls}" src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='block')">` +
+           `<span style="display:none;width:55%;height:55%">${getSVG(p.category)}</span>`;
+  }
+  return getSVG(p.category);
+}
+
+/* ── MARQUEE ── */
+function buildMarquee() {
+  const items = [...marqueeItems, ...marqueeItems];
+  els.marqueeTrack.innerHTML = items.map(t =>
+    `<span class="marquee-item">${t}<span class="marquee-dot">◆</span></span>`
+  ).join('');
+}
+
+/* ── HERO ── */
+function buildHero() {
+  const feat = products[8]; // BOX Luva Premium
+  const hq   = products[10]; // Watchmen
+  const manga = products[13]; // Naruto Box
+  els.heroSection.innerHTML = `
+    <div class="hero-main" onclick="window._openModal(${feat.id})">
+      <div class="hero-eyebrow">Destaque da semana</div>
+      <div class="hero-title">COLEÇÃO<br><em>COPA</em><br>2026</div>
+      <div class="hero-sub">Álbuns, cromos e boxes oficiais FIFA World Cup 2026™ — 48 seleções, 980 cromos.</div>
+      <div class="hero-price-tag">R$<span>${feat.price.toFixed(2).replace('.',',')}</span><small> BOX Premium</small></div>
+      <div class="hero-floater">${getSVG('figurinha')}</div>
+    </div>
+    <div class="hero-right">
+      <div class="mini-card mini-card-a" onclick="window._openModal(${hq.id})">
+        <div>
+          <div class="mini-label">HQ em destaque</div>
+          <div class="mini-title">${hq.name.toUpperCase()}</div>
+          <div class="mini-price">R$ ${hq.price.toFixed(2).replace('.',',')}</div>
+        </div>
+        <span class="mini-icon">${getSVG('hq')}</span>
+      </div>
+      <div class="mini-card mini-card-b" onclick="window._openModal(${manga.id})">
+        <div>
+          <div class="mini-label">Mangá em destaque</div>
+          <div class="mini-title">${manga.name.toUpperCase()}</div>
+          <div class="mini-price">R$ ${manga.price.toFixed(2).replace('.',',')}</div>
+        </div>
+        <span class="mini-icon">${getSVG('manga')}</span>
+      </div>
+    </div>
+  `;
+}
+
+/* ── CATEGORIES ── */
+function buildCategories() {
+  els.catWrap.innerHTML = categories.map(c =>
+    `<button class="cat-btn${c.key===state.category?' active':''}" data-cat="${c.key}">${c.label}</button>`
+  ).join('');
+  els.catWrap.querySelectorAll('.cat-btn').forEach(b =>
+    b.addEventListener('click', () => { state.category=b.dataset.cat; buildCategories(); renderProducts(); })
+  );
+}
+
+/* ── PRICE PILLS ── */
+function buildPricePills() {
+  els.pricePills.innerHTML = priceRanges.map((r,i) =>
+    `<button class="pill${state.priceRange.label===r.label?' active':''}" data-i="${i}">${r.label}</button>`
+  ).join('');
+  els.pricePills.querySelectorAll('.pill').forEach(b =>
+    b.addEventListener('click', () => { state.priceRange=priceRanges[+b.dataset.i]; buildPricePills(); renderProducts(); })
+  );
+}
+
+/* ── FILTER + SORT ── */
+function getFiltered() {
+  let list = [...products];
+  if (state.category==='favorites') list=list.filter(p=>state.favorites.includes(p.id));
+  else if (state.category!=='all') list=list.filter(p=>p.category===state.category);
+  if (state.search) {
+    const t=state.search.toLowerCase();
+    list=list.filter(p=>p.name.toLowerCase().includes(t)||p.meta.toLowerCase().includes(t)||p.desc.toLowerCase().includes(t));
+  }
+  list=list.filter(p=>p.price>=state.priceRange.min&&p.price<=state.priceRange.max);
+  if (state.sort==='price-asc')  list.sort((a,b)=>a.price-b.price);
+  if (state.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  if (state.sort==='name-asc')   list.sort((a,b)=>a.name.localeCompare(b.name));
+  if (state.sort==='name-desc')  list.sort((a,b)=>b.name.localeCompare(a.name));
+  return list;
+}
+
+/* ── RENDER PRODUCTS ── */
+function renderProducts() {
+  const list = getFiltered();
+  els.resultCount.textContent = `${list.length} produto${list.length!==1?'s':''}`;
+  const catLabel = categories.find(c=>c.key===state.category)?.label.replace(/[♥\s]+/,'') || 'Todos';
+  els.sectionSub.textContent = catLabel.toUpperCase();
+  els.grid.innerHTML = '';
+  if (!list.length) {
+    els.grid.innerHTML=`<div class="no-results"><h3>NADA AQUI</h3><p>Tente outro filtro ou busca.</p></div>`;
+    return;
+  }
+  list.forEach(p => {
+    const isFav=state.favorites.includes(p.id);
+    const pct=Math.round((p.stock/p.maxStock)*100);
+    const sc=pct>60?'#007d30':pct>25?'#f0aa00':'#d91b2c';
+    const card=document.createElement('div');
+    card.className='product-card';
+    card.innerHTML=`
+      <div class="product-image">
+        ${p.tag?`<span class="p-tag ${p.tagClass}">${p.tag}</span>`:''}
+        <button class="wish-btn${isFav?' active':''}" data-id="${p.id}">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        ${imgHTML(p)}
+      </div>
+      <div class="stock-bar"><div class="stock-fill" style="width:${pct}%;background:${sc}"></div></div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-meta">${p.meta}</div>
+      <div class="product-price"><small>R$ </small>${p.price.toFixed(2).replace('.',',')}</div>
+      <button class="add-btn">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Adicionar
+      </button>
+    `;
+    card.querySelector('.product-image').addEventListener('click', ()=>openModal(p));
+    card.querySelector('.add-btn').addEventListener('click', e=>{e.stopPropagation();addToCart(p);});
+    card.querySelector('.wish-btn').addEventListener('click', e=>{e.stopPropagation();toggleFav(p.id);});
+    els.grid.appendChild(card);
+  });
+}
+
+/* ── FAVORITES ── */
+function toggleFav(id) {
+  const i=state.favorites.indexOf(id);
+  if (i>-1){state.favorites.splice(i,1);toast('Removido dos favoritos');}
+  else{state.favorites.push(id);toast('Adicionado aos favoritos ♥');}
+  save();updateBadges();renderProducts();
+}
+
+/* ── CART ── */
+function addToCart(p, qty=1) {
+  const ex=state.cart.find(i=>i.id===p.id);
+  if (ex) ex.qty+=qty;
+  else state.cart.push({id:p.id,name:p.name,price:p.price,qty,category:p.category,image:p.image||''});
+  save();updateBadges();renderCart();
+  toast(`${p.name.slice(0,28)} adicionado ✓`);
+}
+function removeFromCart(id){state.cart=state.cart.filter(i=>i.id!==id);save();updateBadges();renderCart();}
+function changeQty(id,d){
+  const item=state.cart.find(i=>i.id===id);
+  if(item){item.qty=Math.max(1,item.qty+d);save();updateBadges();renderCart();}
+}
+function clearCart(){state.cart=[];save();updateBadges();renderCart();}
+
+function renderCart() {
+  if (!state.cart.length) {
+    els.cartList.innerHTML=`<div class="cart-empty"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Carrinho vazio</p></div>`;
+    els.cartTotalVal.textContent='R$ 0,00';
+    els.cartWpp.href='#';
+    return;
+  }
+  let total=0;
+  els.cartList.innerHTML='';
+  state.cart.forEach(item=>{
+    total+=item.price*item.qty;
+    const div=document.createElement('div');
+    div.className='cart-item-row';
+    const ci=item.image
+      ?`<img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'">`
+      :getSVG(item.category||'kit');
+    div.innerHTML=`
+      <div class="cart-item-img">${ci}</div>
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p>R$ ${item.price.toFixed(2).replace('.',',')} × ${item.qty} = R$ ${(item.price*item.qty).toFixed(2).replace('.',',')}</p>
+      </div>
+      <div class="cart-item-qty">
+        <button class="cqty-btn" data-id="${item.id}" data-d="-1">−</button>
+        <span class="cqty-num">${item.qty}</span>
+        <button class="cqty-btn" data-id="${item.id}" data-d="1">+</button>
+      </div>
+      <button class="cart-item-del" data-id="${item.id}">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </button>
+    `;
+    els.cartList.appendChild(div);
+  });
+  els.cartList.querySelectorAll('.cqty-btn').forEach(b=>b.addEventListener('click',()=>changeQty(+b.dataset.id,+b.dataset.d)));
+  els.cartList.querySelectorAll('.cart-item-del').forEach(b=>b.addEventListener('click',()=>removeFromCart(+b.dataset.id)));
+  els.cartTotalVal.textContent='R$ '+total.toFixed(2).replace('.',',');
+  const msg=state.cart.map(i=>`*${i.name}* (${i.qty}x) - R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}`).join('%0A');
+  els.cartWpp.href=`https://wa.me/${WPP}?text=Pedido%20KING%20Store%3A%0A${msg}%0A%0A*Total%3A%20R$%20${total.toFixed(2).replace('.',',')}*`;
+}
+
+/* ── BADGES ── */
+function updateBadges() {
+  const wc=state.favorites.length, cc=state.cart.reduce((s,i)=>s+i.qty,0);
+  els.wishCount.style.display=wc?'flex':'none'; els.wishCount.textContent=wc;
+  els.cartCount.style.display=cc?'flex':'none'; els.cartCount.textContent=cc;
+}
+
+/* ── MODAL ── */
+function openModal(p) {
+  const catLabel=categories.find(c=>c.key===p.category)?.label.replace(/[♥\s]+/,'')||'';
+  const mhc=p.image
+    ?`<img class="modal-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"><div style="position:relative;z-index:1;width:28%;height:28%">${getSVG(p.category)}</div>`
+    :`<div style="width:28%;height:28%">${getSVG(p.category)}</div>`;
+  els.modal.innerHTML=`
+    <div class="modal-hero">${mhc}<div class="modal-grad"></div></div>
+    <button class="modal-close" id="modalClose"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-body">
+      <div class="modal-tag-row">
+        ${p.tag?`<span class="modal-badge ${p.tagClass}">${p.tag}</span>`:''}
+        <span class="modal-cat">${catLabel}</span>
+      </div>
+      <h2 class="modal-title">${p.name.toUpperCase()}</h2>
+      <div class="modal-specs">${p.specs.map(s=>`<span class="modal-spec">${s}</span>`).join('')}</div>
+      <p class="modal-desc">${p.desc}</p>
+      <div class="modal-price-row">
+        <div class="modal-price"><span>Preço unitário</span>R$ ${p.price.toFixed(2).replace('.',',')}</div>
+        <div class="qty-group">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <input class="qty-input" id="qtyInput" value="1" min="1" max="99" type="number">
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="modalAddCart">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Adicionar ao carrinho
+        </button>
+        <a class="btn-wpp" id="modalWpp" href="#" target="_blank">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Comprar agora
+        </a>
+      </div>
+    </div>
+  `;
+  els.modalOverlay.classList.add('active');
+  document.body.style.overflow='hidden';
+  const qi=$('qtyInput');
+  $('qtyMinus').addEventListener('click',()=>qi.value=Math.max(1,+qi.value-1));
+  $('qtyPlus').addEventListener('click',()=>qi.value=Math.min(99,+qi.value+1));
+  $('modalAddCart').addEventListener('click',()=>{addToCart(p,parseInt(qi.value)||1);closeModal();});
+  $('modalWpp').href=`https://wa.me/${WPP}?text=Quero%20comprar%20*${encodeURIComponent(p.name)}*%20-%20R$%20${p.price.toFixed(2).replace('.',',')}`;
+  $('modalClose').addEventListener('click',closeModal);
+}
+function closeModal(){els.modalOverlay.classList.remove('active');document.body.style.overflow='';}
+
+/* ── CART SIDEBAR ── */
+function openCart(){els.cartSide.classList.add('open');els.cartBack.classList.add('active');document.body.style.overflow='hidden';}
+function closeCartFn(){els.cartSide.classList.remove('open');els.cartBack.classList.remove('active');document.body.style.overflow='';}
+
+/* ── VIEW TOGGLE ── */
+function setView(isList) {
+  state.isListView=isList;
+  if (isList){els.grid.classList.add('list-view');els.listViewBtn.classList.add('active');els.gridViewBtn.classList.remove('active');}
+  else{els.grid.classList.remove('list-view');els.gridViewBtn.classList.add('active');els.listViewBtn.classList.remove('active');}
+  renderProducts();
+}
+
+/* ── EVENTS ── */
+els.search.addEventListener('input',()=>{state.search=els.search.value;renderProducts();});
+els.sortSelect.addEventListener('change',()=>{state.sort=els.sortSelect.value;renderProducts();});
+els.modalOverlay.addEventListener('click',e=>{if(e.target===els.modalOverlay)closeModal();});
+els.cartToggle.addEventListener('click',openCart);
+els.closeCart.addEventListener('click',closeCartFn);
+els.cartBack.addEventListener('click',closeCartFn);
+els.clearCartBtn.addEventListener('click',clearCart);
+els.wishToggle.addEventListener('click',()=>{state.category='favorites';buildCategories();renderProducts();});
+els.gridViewBtn.addEventListener('click',()=>setView(false));
+els.listViewBtn.addEventListener('click',()=>setView(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCartFn();}});
+
+window._openModal = id=>{const p=products.find(x=>x.id===id);if(p)openModal(p);};
+
+/* ── INIT ── */
+buildMarquee();
+buildHero();
+buildCategories();
+buildPricePills();
+updateBadges();
+renderCart();
+renderProducts();
+
+})();
+</script>
+</body>
+</html>
